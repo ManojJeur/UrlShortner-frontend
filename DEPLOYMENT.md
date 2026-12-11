@@ -24,7 +24,7 @@ The Netlify redirect in `netlify.toml` serves `index.html` for client-side React
 
 The frontend API client adds `/api/v1` to `VITE_API_BASE_URL`, sends JSON requests, and attaches the stored JWT as an Authorization header. The backend's API base URL is therefore `https://urlshortener-api-3897.onrender.com/api/v1`.
 
-The inspected backend enables Spring Security CORS support but has no explicit allowed-origin configuration. Local development works through the Vite proxy. A deployed Netlify hostname must be allowed by the backend before browser API calls can succeed. After creating the Netlify site, add its exact origin (for example, `https://your-site.netlify.app`) to the backend's CORS allowlist while preserving any existing origins. Do not use `*` with authorization headers. No backend files were changed as part of this frontend work; no backend change is required until the actual Netlify hostname is known. If CORS still blocks the integration, provide the actual hostname and the backend CORS configuration for the smallest safe update.
+The backend enables Spring Security CORS support. `SecurityConfig` now provides a configurable allowlist whose defaults include `https://shortypie.netlify.app`, `http://localhost:5173`, and `http://127.0.0.1:5173`. It allows GET, POST, PATCH, DELETE, and OPTIONS with Authorization and Content-Type headers. Credentialed cookies and wildcard origins are disabled. To customize the list in Render, set `APP_CORS_ALLOWED_ORIGINS` to comma-separated exact origins, then redeploy/restart the backend. The frontend uses bearer JWT authorization headers and does not rely on cookies.
 
 ## Post-deploy checks
 

@@ -1,6 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 
-const apiOrigin = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:10000').replace(/\/$/, '');
+const apiOrigin = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:10000' : 'https://urlshortener-api-3897.onrender.com')).replace(/\/$/, '');
 const localBackend = import.meta.env.DEV && /^https?:\/\/localhost:10000$/i.test(apiOrigin);
 const baseURL = localBackend ? '' : apiOrigin;
 export const api = axios.create({ baseURL: `${baseURL}/api/v1`, headers: { 'Content-Type': 'application/json' }, timeout: 15000 });
